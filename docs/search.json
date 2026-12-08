@@ -1,0 +1,79 @@
+[
+  {
+    "objectID": "about.html",
+    "href": "about.html",
+    "title": "About",
+    "section": "",
+    "text": "About this blog"
+  },
+  {
+    "objectID": "projects.html",
+    "href": "projects.html",
+    "title": "Projects",
+    "section": "",
+    "text": "Welcome To My Blog\n\n\n\n\n\n\nTristan O’Malley\n\n\nNov 27, 2026\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nPost With Code\n\n\n\n\n\n\nHarlow Malloc\n\n\nNov 30, 2026\n\n\n\n\n\n\n\n\n\n\n\n\nDesigning a Distribution Network\n\n\n\n\n\n\nWyatt Zimmerman and Fernando Nunez\n\n\nDec 2, 2026\n\n\n\n\n\n\n\n\nNo matching items"
+  },
+  {
+    "objectID": "posts/welcome/index.html",
+    "href": "posts/welcome/index.html",
+    "title": "Welcome To My Blog",
+    "section": "",
+    "text": "This is the first post in a Quarto blog. Welcome!\n\nSince this post doesn’t specify an explicit image, the first image in the post will be used in the listing page of posts."
+  },
+  {
+    "objectID": "posts/post-with-code/index.html",
+    "href": "posts/post-with-code/index.html",
+    "title": "Post With Code",
+    "section": "",
+    "text": "This is a post with executable code.\n\n1 + 1\n\n[1] 2"
+  },
+  {
+    "objectID": "posts/project/index.html",
+    "href": "posts/project/index.html",
+    "title": "Designing a Distribution Network",
+    "section": "",
+    "text": "INEG 26103 Introduction to Operations Research course project.\nPresentation: supply_chain_model_presentation.pptx"
+  },
+  {
+    "objectID": "posts/project/index.html#problem",
+    "href": "posts/project/index.html#problem",
+    "title": "Designing a Distribution Network",
+    "section": "Problem",
+    "text": "Problem\nWe decide which of six candidate distribution hubs to open (Dallas, London, Frankfurt, Mumbai, Tokyo, Sydney) and which hubs serve each of ten country demand zones. Opening a hub costs a fixed amount per year, shipping costs more from farther hubs, and each hub has a capacity. We first solve a deterministic model with known demand, then extend it to a two-stage stochastic model where the hubs are chosen before demand is known."
+  },
+  {
+    "objectID": "posts/project/index.html#formulation",
+    "href": "posts/project/index.html#formulation",
+    "title": "Designing a Distribution Network",
+    "section": "Formulation",
+    "text": "Formulation\n\nBaseline (deterministic)\nSets: \\(I\\) = demand zones, \\(J\\) = candidate hubs.\nParameters: \\(D_i\\) = annual demand of zone \\(i\\); \\(F_j\\) = fixed annual cost of hub \\(j\\); \\(C_j\\) = annual capacity of hub \\(j\\); \\(c_{ij}\\) = cost to ship one piece from hub \\(j\\) to zone \\(i\\).\nVariables: \\(y_j = 1\\) if hub \\(j\\) is opened, 0 otherwise; \\(x_{ij}\\) = pieces shipped per year from hub \\(j\\) to zone \\(i\\) (\\(x_{ij} \\ge 0\\)).\n\\[\\min \\sum_j F_j y_j + \\sum_i \\sum_j c_{ij} x_{ij}\\]\nsubject to\n\\[\\sum_j x_{ij} = D_i \\quad \\forall i \\qquad \\text{(demand met)}\\]\n\\[\\sum_i x_{ij} \\le C_j y_j \\quad \\forall j \\qquad \\text{(capacity)}\\]\n\\[x_{ij} \\ge 0, \\quad y_j \\in \\{0,1\\}\\]\nThe objective balances fixed cost against transportation cost. The capacity constraint also means a hub can only ship if it is open.\n\n\nStochastic extension\nAdded: \\(S\\) = demand scenarios; \\(p_s\\) = probability of scenario \\(s\\); \\(D_{is}\\) = demand of zone \\(i\\) in scenario \\(s\\); \\(q\\) = shortage penalty per unmet piece. First-stage variable: \\(y_j\\). Second-stage variables: \\(x_{ijs}\\) (shipments) and \\(u_{is}\\) (unmet demand), both \\(\\ge 0\\).\n\\[\\min \\sum_j F_j y_j + \\sum_s p_s \\left[ \\sum_i \\sum_j c_{ij} x_{ijs} + q \\sum_i u_{is} \\right]\\]\nsubject to\n\\[\\sum_j x_{ijs} + u_{is} = D_{is} \\quad \\forall i, s\\]\n\\[\\sum_i x_{ijs} \\le C_j y_j \\quad \\forall j, s\\]\n\\[x_{ijs}, u_{is} \\ge 0, \\quad y_j \\in \\{0,1\\}\\]\nThe hubs are chosen once for all scenarios. Shipments adjust to each scenario, and unmet demand is allowed at a penalty so the model stays feasible when demand exceeds the open capacity.\n\n\nAssumptions\n\nOne representative year, with demand grouped by customer country (each country is one demand point).\nShipping cost per piece = $2.00 + $0.002 × distance in km between representative city coordinates.\nNo lead times, inventory, or disruptions.\nScenario probabilities, the low/high stress levels, and the shortage penalty are our assumptions."
+  },
+  {
+    "objectID": "posts/project/index.html#data",
+    "href": "posts/project/index.html#data",
+    "title": "Designing a Distribution Network",
+    "section": "Data",
+    "text": "Data\n\nRaw data and demand\nThe raw data has six original CSV files (sales orders, customers, products, procurement orders, suppliers, and the data dictionary). To get demand, we joined sales orders to customers on Customer_ID, kept completed orders, summed Order_Quantity by customer country for 2022 and 2023, and averaged the two years. We left out 2024 because the records stop on September 26, 2024. This gives 31,351 pieces in 2022, 31,182 in 2023, and 31,266.5 on average. For example, France is (3,852 + 4,083) / 2 = 3,967.5. We did not use the customer city or latitude/longitude fields because the city and country labels do not match consistently.\n\n\nPlanning inputs\nThe raw data has no facility or freight information, so we filled that in with planning assumptions generated with ChatGPT, which our instructor approved.\n\n\n\n\n\n\n\nInput\nHow it was set\n\n\n\n\nDemand by country\nCalculated from the raw orders (above)\n\n\nDemand scenarios\nLOW and HIGH are 85% and 115% of the average; HIST2022, HIST2023 and BASE (the average) come from the orders\n\n\nScenario probabilities\n10%, 25%, 30%, 25%, 10% for LOW, HIST2022, BASE, HIST2023, HIGH\n\n\nHubs, fixed costs, capacities\nSix hypothetical hubs; planning assumptions (85,000 pieces/year total capacity)\n\n\nShipping cost\n$2.00 + $0.002 per km (distance between representative cities)\n\n\nShortage penalty\n$75 per unmet piece"
+  },
+  {
+    "objectID": "posts/project/index.html#results",
+    "href": "posts/project/index.html#results",
+    "title": "Designing a Distribution Network",
+    "section": "Results",
+    "text": "Results\nThe baseline model opens Mumbai, Dallas and Frankfurt for a total cost of $599,817 per year. The stochastic model opens only Mumbai and Frankfurt for an expected cost of $585,178 per year. The two numbers are not a direct saving, because the stochastic model allows some unmet demand and the baseline does not. The stochastic result also depends on our scenario probabilities/weights on each scenario, shortage penalty, and cost estimates."
+  },
+  {
+    "objectID": "posts/project/index.html#ai-use",
+    "href": "posts/project/index.html#ai-use",
+    "title": "Designing a Distribution Network",
+    "section": "AI use",
+    "text": "AI use\n\nChatGPT, planning inputs: the facility candidates, fixed costs, capacities, representative coordinates and shipping costs, since the raw data does not include them (instructor approved).\nChatGPT, stochastic extension: we gave it our deterministic model and it helped us turn it into the two-stage model with five demand scenarios.\n\nHow we checked it: we tied the demand numbers back to the raw orders. ChatGPT first grouped demand by 15 cities, and we changed it to 10 countries because the city fields were unreliable. We ran both models in AMPL with CPLEX ourselves."
+  },
+  {
+    "objectID": "posts/project/index.html#what-we-learned",
+    "href": "posts/project/index.html#what-we-learned",
+    "title": "Designing a Distribution Network",
+    "section": "What we learned",
+    "text": "What we learned\n\nThe data limited how we could model the problem. The raw data had no facilities or freight, and grouping by country made the distances rough.\nThe stochastic cost is lower partly because it allows shortages, so it should not be compared directly to the baseline.\nNext time we would use sourced facility and freight costs, estimate demand variability from more history, and add disruption scenarios."
+  }
+]

@@ -1,0 +1,16 @@
+---
+title: "Wyatt Zimmerman"
+image: Headshot_WZ.png
+about:
+  template: jolla
+  links:
+    - icon: github
+      text: GitHub
+      href: https://github.com/Zimm4568
+    - icon: linkedin
+      text: LinkedIn
+      href: https://linkedin.com/in/wyatt-zimmerman-32485721a
+    - icon: inboxes
+      text: Contact
+      href: mailto:wyattdzimm@gmail.com
+---
